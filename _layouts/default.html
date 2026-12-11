@@ -16,17 +16,15 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <svg width="32" height="38" viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2h30v18c0 9-7 15-15 18C9 35 2 29 2 20z"/><circle cx="17" cy="18" r="8"/><circle cx="17" cy="13.5" r="1.6"/><circle cx="17" cy="22.5" r="1.6"/><circle cx="12.5" cy="18" r="1.6"/><circle cx="21.5" cy="18" r="1.6"/></svg>
+      {% include emblem.html size=32 %}
       <span class="serif">{{ site.title }}</span>
     </a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="{{ '/' | relative_url }}#opinions">Opinions</a>
-      <a href="{{ '/reviews/' | relative_url }}">All Reviews</a>
-      <a href="{{ '/' | relative_url }}#grading">Verdicts</a>
-      <a href="{{ '/' | relative_url }}#briefs">Briefs</a>
+      <a href="{{ '/reviews/' | relative_url }}#movie">Movies</a>
+      <a href="{{ '/reviews/' | relative_url }}#series">Series</a>
       <a href="{{ '/' | relative_url }}#about">About</a>
     </nav>
   </div>
@@ -46,20 +44,18 @@
       </div>
       {% if home.contact_email and home.contact_email != "" %}
       <div>
-        <p class="footer-label">Contact the reviewer</p>
+        <p class="footer-label">Contact</p>
         <a class="footer-email" href="mailto:{{ home.contact_email }}">{{ home.contact_email }}</a>
       </div>
       {% endif %}
     </div>
     <div class="footer-bottom">
       <nav aria-label="Footer">
-        <a href="{{ '/' | relative_url }}#opinions">Opinions</a>
-        <a href="{{ '/reviews/' | relative_url }}">All Reviews</a>
-        <a href="{{ '/' | relative_url }}#grading">Verdicts</a>
-        <a href="{{ '/' | relative_url }}#briefs">Briefs</a>
+        <a href="{{ '/reviews/' | relative_url }}#movie">Movies</a>
+        <a href="{{ '/reviews/' | relative_url }}#series">Series</a>
         <a href="{{ '/' | relative_url }}#about">About</a>
       </nav>
-      <span>© {{ site.time | date: "%Y" }} {{ site.title }}. All opinions are the reviewer’s own.</span>
+      <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
     </div>
   </div>
 </footer>

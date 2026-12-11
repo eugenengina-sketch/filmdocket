@@ -9,74 +9,81 @@ content:
     path: _reviews
     filename: "{primary}.md"
     view:
-      fields: [title, grade, genre, format, date]
+      fields: [title, kind, grade, genre, date]
       primary: title
       default:
         sort: date
         order: desc
     fields:
       - name: title
-        label: Film title
+        label: Title
         type: string
         required: true
+      - name: kind
+        label: Movie or series
+        type: select
+        required: true
+        default: "Movie"
+        options:
+          values: ["Movie", "Series"]
       - name: year
-        label: Release year
+        label: Year
         type: number
+        description: "For a series, the year it premiered."
       - name: director
-        label: Director
+        label: Director or creator
         type: string
       - name: grade
         label: Grade
         type: select
         required: true
-        description: "A = Affirmed, B = Affirmed in Part, C = Remanded, D or F = Reversed. The ruling fills in on its own."
+        description: "A = Must See, B = Worth Watching, C = Mixed, D or F = Skip."
         options:
           values: ["A", "A−", "B+", "B", "B−", "C+", "C", "C−", "D", "F"]
       - name: genre
         label: Genre
         type: select
         required: true
-        description: "Decides which section of the All Reviews page the film appears in."
         options:
-          values: ["Courtroom Dramas", "History and Biography", "Faith on Film", "Political Thrillers", "Classic Hollywood", "New Releases"]
+          values: ["Drama", "Comedy", "Action and Adventure", "Thriller and Horror"]
       - name: format
         label: Format
         type: select
         required: true
-        default: "Full opinion"
-        description: "Full opinion: a card under Latest Opinions with its own page. Brief: a short take in the Briefs list."
+        default: "Full review"
+        description: "Full review: a card with its own page. Short take: one paragraph in the Short Takes list."
         options:
-          values: ["Full opinion", "Brief"]
+          values: ["Full review", "Short take"]
       - name: featured
-        label: Opinion of the Week
+        label: Pick of the Week
         type: boolean
         default: false
-        description: "Features this review on the home page. Turn it on for one review at a time, and off on the old one."
+        description: "Turn on for one review at a time, and off on the old one."
       - name: date
-        label: Date filed
+        label: Date reviewed
         type: date
         required: true
         description: "Newest reviews show first."
       - name: image
         label: Photo
         type: image
-        description: "Optional. Use your own photo or one you have rights to. Without one, a navy title card shows instead."
+        description: "Optional. Without one, a navy title card shows instead."
       - name: summary
         label: Summary
         type: text
-        description: "Two or three sentences for the home page card. A Brief shows only this."
+        description: "One or two sentences for the card. A short take shows only this."
       - name: quote
         label: Pull quote
         type: string
-        description: "Optional. A short line from the film, shown large in italics."
+        description: "Optional. A short line from the film or show."
       - name: quote_source
         label: Quote source
         type: string
-        description: "Optional. Who said the quote."
+        description: "Optional. Who said it."
       - name: body
         label: Full review
         type: rich-text
-        description: "The full opinion. Leave empty for a Brief."
+        description: "Leave empty for a short take."
 
   - name: home
     label: Home page text
@@ -90,27 +97,26 @@ content:
         label: Headline
         type: string
       - name: hero_text
-        label: Intro paragraph
+        label: Intro sentence
         type: text
       - name: hero_image
         label: Banner photo
         type: image
-        description: "A wide photo works best. It sits behind a navy tint so the headline stays readable."
+        description: "A wide photo works best."
       - name: about_title
         label: About heading
         type: string
       - name: about_text
         label: About text
         type: text
-        description: "Leave a blank line between paragraphs."
-      - name: portrait
-        label: Your portrait
+      - name: about_image
+        label: About photo
         type: image
-        description: "A tall photo works best. Without one, your initials show instead."
+        description: "Optional. Without one, the shield emblem shows."
       - name: contact_email
         label: Contact email
         type: string
-        description: "Shown publicly on the site. Leave empty to hide it."
+        description: "Shown publicly. Leave empty to hide it."
       - name: footer_tagline
         label: Footer tagline
         type: string
@@ -124,7 +130,7 @@ content:
       - name: name
         label: Genre name
         type: string
-        description: "If you add a genre here, ask Claude to add it to the review form's genre list too."
+        description: "Keep this to four. If you rename one, rename it in the review form's genre list too."
       - name: blurb
         label: One line description
         type: string

@@ -4,8 +4,8 @@ title: The Film Docket
 ---
 {% assign home = site.data.home %}
 {% assign all = site.reviews | sort: "date" | reverse %}
-{% assign fulls = all | where: "format", "Full opinion" %}
-{% assign briefs = all | where: "format", "Brief" %}
+{% assign fulls = all | where: "format", "Full review" %}
+{% assign shorts = all | where: "format", "Short take" %}
 {% assign featured = fulls | where: "featured", true | first %}
 {% unless featured %}{% assign featured = fulls | first %}{% endunless %}
 
@@ -20,16 +20,16 @@ title: The Film Docket
       <h1>{{ home.hero_title }}</h1>
       <p class="intro">{{ home.hero_text }}</p>
       {% if featured %}
-      <a class="more" href="{{ featured.url | relative_url }}">Read the opinion of the week {% include arrow.html %}</a>
+      <a class="more" href="{{ featured.url | relative_url }}">This week’s pick {% include arrow.html %}</a>
       {% endif %}
     </div>
   </div>
 </section>
 
-<section class="section" id="opinions">
+<section class="section" id="latest">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="section-title">Latest Opinions</h2>
+      <h2 class="section-title">Latest Reviews</h2>
       <a class="all-link" href="{{ '/reviews/' | relative_url }}">All reviews {% include arrow.html %}</a>
     </div>
     <div class="grid3">
@@ -37,14 +37,7 @@ title: The Film Docket
       {% for r in fulls %}
         {% if shown >= 3 %}{% break %}{% endif %}
         {% if featured and r.url == featured.url %}{% continue %}{% endif %}
-        <article class="card">
-          <a href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include poster.html image=r.image title=r.title year=r.year %}</a>
-          <p class="kicker">{{ r.genre }} · Grade {{ r.grade }}</p>
-          <h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3>
-          <p class="meta">{{ r.year }} · Directed by {{ r.director }}</p>
-          <p class="summary">{{ r.summary }}</p>
-          <a class="more" href="{{ r.url | relative_url }}">Read the opinion</a>
-        </article>
+        {% include card.html r=r %}
         {% assign shown = shown | plus: 1 %}
       {% endfor %}
     </div>
@@ -52,62 +45,66 @@ title: The Film Docket
 </section>
 
 {% if featured %}
-<section class="section stone" id="featured">
+<section class="section stone" id="pick">
   <div class="wrap grid2">
     {% include poster.html image=featured.image title=featured.title year=featured.year class="tall" %}
     <div class="stack">
-      <p class="eyebrow">Opinion of the Week</p>
+      <p class="eyebrow">Pick of the Week</p>
       <h2 class="section-title">{{ featured.title }}</h2>
-      <p class="meta">{{ featured.year }} · Directed by {{ featured.director }}</p>
+      <p class="meta">{{ featured.kind }} · {{ featured.year }} · {% include credit.html kind=featured.kind director=featured.director %}</p>
       <div class="verdict">
         <span class="grade">{{ featured.grade }}</span>
         <span class="ruling">Verdict: {% include ruling.html grade=featured.grade %}</span>
       </div>
-      <p class="body-copy">{{ featured.summary }}</p>
+      <p class="lead">{{ featured.summary }}</p>
       {% if featured.quote and featured.quote != "" %}
       <p class="pull">“{{ featured.quote }}”</p>
       {% if featured.quote_source and featured.quote_source != "" %}<p class="meta">{{ featured.quote_source }}</p>{% endif %}
       {% endif %}
-      <a class="more" href="{{ featured.url | relative_url }}">Read the full opinion {% include arrow.html %}</a>
+      <a class="more" href="{{ featured.url | relative_url }}">Read the review {% include arrow.html %}</a>
     </div>
   </div>
 </section>
 {% endif %}
 
-<section class="section" id="grading">
+<section class="section" id="grades">
   <div class="wrap">
-    <h2 class="section-title center">How Verdicts Are Graded</h2>
-    <p class="lede center">Every film receives a letter grade and a ruling, so you know where it stands before reading a word.</p>
+    <h2 class="section-title center">The Verdict Scale</h2>
+    <p class="lede center">Every title gets a letter grade.</p>
     <div class="grid4">
-      <div class="scale"><span class="grade">A</span><span class="label">Affirmed</span><p>Essential viewing. A film worth defending before any panel.</p></div>
-      <div class="scale"><span class="grade">B</span><span class="label">Affirmed in Part</span><p>Worth your evening, with reservations noted in the opinion.</p></div>
-      <div class="scale"><span class="grade">C</span><span class="label">Remanded</span><p>Good ideas that needed another draft before release.</p></div>
-      <div class="scale"><span class="grade">D/F</span><span class="label">Reversed</span><p>Skip it. The opinion explains the errors below.</p></div>
+      <div class="scale"><span class="grade">A</span><span class="label">Must See</span><p>Watch it soon.</p></div>
+      <div class="scale"><span class="grade">B</span><span class="label">Worth Watching</span><p>Good, with a few flaws.</p></div>
+      <div class="scale"><span class="grade">C</span><span class="label">Mixed</span><p>Some parts work.</p></div>
+      <div class="scale"><span class="grade">D/F</span><span class="label">Skip</span><p>Not worth your time.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section stone" id="genres">
+<section class="section stone" id="browse">
   <div class="wrap">
-    <h2 class="section-title center genres-title">Browse by Genre</h2>
-    <div class="tiles">
-      {% for g in site.data.genres %}
+    <h2 class="section-title center browse-title">Browse</h2>
+    <div class="tiles tiles-2">
+      <a class="tile tile-big" href="{{ '/reviews/' | relative_url }}#movie"><span class="serif">Movies</span><span>Feature films, old and new.</span></a>
+      <a class="tile tile-big" href="{{ '/reviews/' | relative_url }}#series"><span class="serif">Series</span><span>Shows worth the binge.</span></a>
+    </div>
+    <div class="tiles tiles-4">
+      {% for g in site.data.genres limit: 4 %}
       <a class="tile" href="{{ '/reviews/' | relative_url }}#{{ g.name | slugify }}"><span class="serif">{{ g.name }}</span><span>{{ g.blurb }}</span></a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-{% if briefs.size > 0 %}
-<section class="section" id="briefs">
+{% if shorts.size > 0 %}
+<section class="section" id="short-takes">
   <div class="wrap narrow">
-    <h2 class="section-title">Briefs</h2>
-    <p class="lede">Short takes on films that deserve a paragraph before a full opinion.</p>
+    <h2 class="section-title">Short Takes</h2>
+    <p class="lede">One paragraph each.</p>
     <div class="briefs">
-      {% for r in briefs limit: 6 %}
+      {% for r in shorts limit: 6 %}
       <div class="brief">
         <span class="grade">{{ r.grade }}</span>
-        <div><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p class="meta">{{ r.year }} · {{ r.director }}</p></div>
+        <div><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p class="meta">{{ r.kind }} · {{ r.year }}</p></div>
         <p class="summary">{{ r.summary }}</p>
       </div>
       {% endfor %}
@@ -118,17 +115,17 @@ title: The Film Docket
 
 <section class="section stone" id="about">
   <div class="wrap narrow grid2">
-    {% if home.portrait and home.portrait != "" %}
-    <img class="portrait" src="{{ home.portrait | relative_url }}" alt="Portrait of the reviewer">
+    {% if home.about_image and home.about_image != "" %}
+    <img class="portrait" src="{{ home.about_image | relative_url }}" alt="">
     {% else %}
-    <div class="portrait portrait-fallback serif" aria-hidden="true">EN</div>
+    <div class="portrait portrait-fallback" aria-hidden="true">{% include emblem.html size=150 %}</div>
     {% endif %}
     <div class="stack">
-      <p class="eyebrow">From the Bench</p>
+      <p class="eyebrow">About</p>
       <h2 class="section-title">{{ home.about_title }}</h2>
-      <div class="body-copy">{{ home.about_text | markdownify }}</div>
+      <div class="lead">{{ home.about_text | markdownify }}</div>
       {% if home.contact_email and home.contact_email != "" %}
-      <a class="more" href="mailto:{{ home.contact_email }}">Contact the reviewer {% include arrow.html %}</a>
+      <a class="more" href="mailto:{{ home.contact_email }}">Get in touch {% include arrow.html %}</a>
       {% endif %}
     </div>
   </div>

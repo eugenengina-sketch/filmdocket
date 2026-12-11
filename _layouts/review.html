@@ -6,20 +6,20 @@ layout: default
     <div class="wrap grid2">
       {% include poster.html image=page.image title=page.title year=page.year class="tall" %}
       <div class="stack">
-        <p class="eyebrow">{{ page.genre }}{% if page.format == "Brief" %} · Brief{% endif %}</p>
+        <p class="eyebrow">{{ page.kind }} · {{ page.genre }}</p>
         <h1 class="review-title">{{ page.title }}</h1>
-        <p class="meta">{{ page.year }} · Directed by {{ page.director }}</p>
+        <p class="meta">{{ page.year }} · {% include credit.html kind=page.kind director=page.director %}</p>
         <div class="verdict">
           <span class="grade">{{ page.grade }}</span>
           <span class="ruling">Verdict: {% include ruling.html grade=page.grade %}</span>
         </div>
-        <p class="meta">Filed {{ page.date | date: "%B %-d, %Y" }}</p>
+        <p class="meta">Reviewed {{ page.date | date: "%B %-d, %Y" }}</p>
       </div>
     </div>
   </header>
 
   <div class="section">
-    <div class="wrap reading body-copy">
+    <div class="wrap reading lead">
       {% assign body = content | strip %}
       {% if body == "" %}
         <p>{{ page.summary }}</p>

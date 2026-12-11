@@ -1,0 +1,9 @@
+{%- assign r = include.r -%}
+<article class="card" data-kind="{{ r.kind | slugify }}" data-genre="{{ r.genre | slugify }}">
+  <a href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include poster.html image=r.image title=r.title year=r.year %}</a>
+  <p class="kicker">{{ r.kind }} · {{ r.genre }} · Grade {{ r.grade }}</p>
+  <h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3>
+  <p class="meta">{{ r.year }} · {% include credit.html kind=r.kind director=r.director %}</p>
+  <p class="summary">{{ r.summary }}</p>
+  <a class="more" href="{{ r.url | relative_url }}">Read review</a>
+</article>

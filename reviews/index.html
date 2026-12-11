@@ -8,35 +8,41 @@ title: All Reviews
   <div class="wrap">
     <p class="eyebrow">The Docket</p>
     <h1 class="section-title">All Reviews</h1>
-    <nav class="genre-jump" aria-label="Genres">
-      {% for g in site.data.genres %}<a href="#{{ g.name | slugify }}">{{ g.name }}</a>{% endfor %}
+    <nav class="filter" aria-label="Filter reviews">
+      <a href="#all">All</a>
+      <a href="#movie">Movies</a>
+      <a href="#series">Series</a>
+      {% for g in site.data.genres limit: 4 %}<a href="#{{ g.name | slugify }}">{{ g.name }}</a>{% endfor %}
     </nav>
   </div>
 </section>
 
-{% for g in site.data.genres %}
-{% assign in_genre = all | where: "genre", g.name %}
-<section class="section genre-block" id="{{ g.name | slugify }}">
+<section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="section-title">{{ g.name }}</h2>
-      <p class="meta">{{ g.blurb }}</p>
-    </div>
-    {% if in_genre.size > 0 %}
     <div class="grid3">
-      {% for r in in_genre %}
-      <article class="card">
-        <a href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include poster.html image=r.image title=r.title year=r.year %}</a>
-        <p class="kicker">{{ r.format }} · Grade {{ r.grade }}</p>
-        <h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3>
-        <p class="meta">{{ r.year }} · Directed by {{ r.director }}</p>
-        <p class="summary">{{ r.summary }}</p>
-      </article>
-      {% endfor %}
+      {% for r in all %}{% include card.html r=r %}{% endfor %}
     </div>
-    {% else %}
-    <p class="meta">No opinions filed yet.</p>
-    {% endif %}
+    <p class="meta filter-empty" hidden>Nothing here yet.</p>
   </div>
 </section>
-{% endfor %}
+
+<script>
+  (function () {
+    var cards = [].slice.call(document.querySelectorAll('.card[data-kind]'));
+    var links = [].slice.call(document.querySelectorAll('.filter a'));
+    var empty = document.querySelector('.filter-empty');
+    function apply() {
+      var f = (location.hash || '#all').slice(1) || 'all';
+      var shown = 0;
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.getAttribute('data-kind') === f || c.getAttribute('data-genre') === f;
+        c.hidden = !show;
+        if (show) shown++;
+      });
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + f); });
+      if (empty) empty.hidden = shown > 0;
+    }
+    window.addEventListener('hashchange', apply);
+    apply();
+  })();
+</script>
