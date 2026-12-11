@@ -28,39 +28,55 @@ content:
       - name: grade
         label: Grade
         type: select
+        required: true
+        description: "A = Affirmed, B = Affirmed in Part, C = Remanded, D or F = Reversed. The ruling fills in on its own."
         options:
           values: ["A", "A−", "B+", "B", "B−", "C+", "C", "C−", "D", "F"]
       - name: genre
         label: Genre
         type: select
+        required: true
+        description: "Decides which section of the All Reviews page the film appears in."
         options:
           values: ["Courtroom Dramas", "History and Biography", "Faith on Film", "Political Thrillers", "Classic Hollywood", "New Releases"]
       - name: format
-        label: Format (a Brief shows in the Briefs list; a Full opinion gets a card)
+        label: Format
         type: select
+        required: true
+        default: "Full opinion"
+        description: "Full opinion: a card under Latest Opinions with its own page. Brief: a short take in the Briefs list."
         options:
           values: ["Full opinion", "Brief"]
       - name: featured
-        label: Opinion of the Week (turn on for one review only)
+        label: Opinion of the Week
         type: boolean
+        default: false
+        description: "Features this review on the home page. Turn it on for one review at a time, and off on the old one."
       - name: date
-        label: Date filed (newest shows first)
+        label: Date filed
         type: date
+        required: true
+        description: "Newest reviews show first."
       - name: image
-        label: Photo (optional)
+        label: Photo
         type: image
+        description: "Optional. Use your own photo or one you have rights to. Without one, a navy title card shows instead."
       - name: summary
-        label: Short summary for cards and briefs
+        label: Summary
         type: text
+        description: "Two or three sentences for the home page card. A Brief shows only this."
       - name: quote
-        label: Pull quote (optional)
+        label: Pull quote
         type: string
+        description: "Optional. A short line from the film, shown large in italics."
       - name: quote_source
-        label: Quote source (optional)
+        label: Quote source
         type: string
+        description: "Optional. Who said the quote."
       - name: body
-        label: Full review (leave empty for a Brief)
+        label: Full review
         type: rich-text
+        description: "The full opinion. Leave empty for a Brief."
 
   - name: home
     label: Home page text
@@ -79,18 +95,22 @@ content:
       - name: hero_image
         label: Banner photo
         type: image
+        description: "A wide photo works best. It sits behind a navy tint so the headline stays readable."
       - name: about_title
         label: About heading
         type: string
       - name: about_text
         label: About text
         type: text
+        description: "Leave a blank line between paragraphs."
       - name: portrait
         label: Your portrait
         type: image
+        description: "A tall photo works best. Without one, your initials show instead."
       - name: contact_email
-        label: Contact email (shown publicly; leave empty to hide)
+        label: Contact email
         type: string
+        description: "Shown publicly on the site. Leave empty to hide it."
       - name: footer_tagline
         label: Footer tagline
         type: string
@@ -104,6 +124,7 @@ content:
       - name: name
         label: Genre name
         type: string
+        description: "If you add a genre here, ask Claude to add it to the review form's genre list too."
       - name: blurb
         label: One line description
         type: string
