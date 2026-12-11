@@ -1,0 +1,5 @@
+{%- if include.image and include.image != "" -%}
+<img class="poster {{ include.class }}" src="{{ include.image | relative_url }}" alt="{{ include.alt | default: include.title | escape }}" loading="lazy">
+{%- else -%}
+<div class="poster poster-fallback {{ include.class }}" aria-hidden="true"><span class="serif">{{ include.title }}</span><span class="poster-year">{{ include.year }}</span></div>
+{%- endif -%}

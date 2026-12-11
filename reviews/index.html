@@ -1,0 +1,42 @@
+---
+layout: default
+title: All Reviews
+---
+{% assign all = site.reviews | sort: "date" | reverse %}
+
+<section class="section stone page-head">
+  <div class="wrap">
+    <p class="eyebrow">The Docket</p>
+    <h1 class="section-title">All Reviews</h1>
+    <nav class="genre-jump" aria-label="Genres">
+      {% for g in site.data.genres %}<a href="#{{ g.name | slugify }}">{{ g.name }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+
+{% for g in site.data.genres %}
+{% assign in_genre = all | where: "genre", g.name %}
+<section class="section genre-block" id="{{ g.name | slugify }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">{{ g.name }}</h2>
+      <p class="meta">{{ g.blurb }}</p>
+    </div>
+    {% if in_genre.size > 0 %}
+    <div class="grid3">
+      {% for r in in_genre %}
+      <article class="card">
+        <a href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include poster.html image=r.image title=r.title year=r.year %}</a>
+        <p class="kicker">{{ r.format }} · Grade {{ r.grade }}</p>
+        <h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3>
+        <p class="meta">{{ r.year }} · Directed by {{ r.director }}</p>
+        <p class="summary">{{ r.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="meta">No opinions filed yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}

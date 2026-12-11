@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article>
+  <header class="section stone">
+    <div class="wrap grid2">
+      {% include poster.html image=page.image title=page.title year=page.year class="tall" %}
+      <div class="stack">
+        <p class="eyebrow">{{ page.genre }}{% if page.format == "Brief" %} · Brief{% endif %}</p>
+        <h1 class="review-title">{{ page.title }}</h1>
+        <p class="meta">{{ page.year }} · Directed by {{ page.director }}</p>
+        <div class="verdict">
+          <span class="grade">{{ page.grade }}</span>
+          <span class="ruling">Verdict: {% include ruling.html grade=page.grade %}</span>
+        </div>
+        <p class="meta">Filed {{ page.date | date: "%B %-d, %Y" }}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="section">
+    <div class="wrap reading body-copy">
+      {% assign body = content | strip %}
+      {% if body == "" %}
+        <p>{{ page.summary }}</p>
+      {% else %}
+        {{ content }}
+      {% endif %}
+      {% if page.quote and page.quote != "" %}
+        <blockquote class="pull">“{{ page.quote }}”</blockquote>
+        {% if page.quote_source and page.quote_source != "" %}<p class="meta">{{ page.quote_source }}</p>{% endif %}
+      {% endif %}
+      <p class="back"><a class="more" href="{{ '/reviews/' | relative_url }}">All reviews {% include arrow.html %}</a></p>
+    </div>
+  </div>
+</article>

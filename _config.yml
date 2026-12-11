@@ -1,0 +1,24 @@
+title: The Film Docket
+description: Considered opinions on courtroom dramas, histories, and faith on film.
+
+# The site lives at https://USERNAME.github.io/filmdocket
+# If you move it to its own domain later, set baseurl to ""
+baseurl: "/filmdocket"
+
+markdown: kramdown
+
+collections:
+  reviews:
+    output: true
+    permalink: /reviews/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: review
+
+exclude:
+  - README.md
+  - .pages.yml

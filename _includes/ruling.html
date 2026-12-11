@@ -1,0 +1,7 @@
+{%- assign letter = include.grade | slice: 0 -%}
+{%- case letter -%}
+{%- when "A" -%}Affirmed
+{%- when "B" -%}Affirmed in Part
+{%- when "C" -%}Remanded
+{%- else -%}Reversed
+{%- endcase -%}

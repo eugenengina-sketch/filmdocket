@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg width="32" height="38" viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2h30v18c0 9-7 15-15 18C9 35 2 29 2 20z"/><circle cx="17" cy="18" r="8"/><circle cx="17" cy="13.5" r="1.6"/><circle cx="17" cy="22.5" r="1.6"/><circle cx="12.5" cy="18" r="1.6"/><circle cx="21.5" cy="18" r="1.6"/></svg>
+      <span class="serif">{{ site.title }}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}#opinions">Opinions</a>
+      <a href="{{ '/reviews/' | relative_url }}">All Reviews</a>
+      <a href="{{ '/' | relative_url }}#grading">Verdicts</a>
+      <a href="{{ '/' | relative_url }}#briefs">Briefs</a>
+      <a href="{{ '/' | relative_url }}#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+{% assign home = site.data.home %}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-title serif">{{ site.title }}</p>
+        <p class="footer-tagline">{{ home.footer_tagline }}</p>
+      </div>
+      {% if home.contact_email and home.contact_email != "" %}
+      <div>
+        <p class="footer-label">Contact the reviewer</p>
+        <a class="footer-email" href="mailto:{{ home.contact_email }}">{{ home.contact_email }}</a>
+      </div>
+      {% endif %}
+    </div>
+    <div class="footer-bottom">
+      <nav aria-label="Footer">
+        <a href="{{ '/' | relative_url }}#opinions">Opinions</a>
+        <a href="{{ '/reviews/' | relative_url }}">All Reviews</a>
+        <a href="{{ '/' | relative_url }}#grading">Verdicts</a>
+        <a href="{{ '/' | relative_url }}#briefs">Briefs</a>
+        <a href="{{ '/' | relative_url }}#about">About</a>
+      </nav>
+      <span>© {{ site.time | date: "%Y" }} {{ site.title }}. All opinions are the reviewer’s own.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('site-nav');
+    if (!btn || !nav) return;
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>

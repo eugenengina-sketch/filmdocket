@@ -1,0 +1,109 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: reviews
+    label: Reviews
+    type: collection
+    path: _reviews
+    filename: "{primary}.md"
+    view:
+      fields: [title, grade, genre, format, date]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Film title
+        type: string
+        required: true
+      - name: year
+        label: Release year
+        type: number
+      - name: director
+        label: Director
+        type: string
+      - name: grade
+        label: Grade
+        type: select
+        options:
+          values: ["A", "A−", "B+", "B", "B−", "C+", "C", "C−", "D", "F"]
+      - name: genre
+        label: Genre
+        type: select
+        options:
+          values: ["Courtroom Dramas", "History and Biography", "Faith on Film", "Political Thrillers", "Classic Hollywood", "New Releases"]
+      - name: format
+        label: Format (a Brief shows in the Briefs list; a Full opinion gets a card)
+        type: select
+        options:
+          values: ["Full opinion", "Brief"]
+      - name: featured
+        label: Opinion of the Week (turn on for one review only)
+        type: boolean
+      - name: date
+        label: Date filed (newest shows first)
+        type: date
+      - name: image
+        label: Photo (optional)
+        type: image
+      - name: summary
+        label: Short summary for cards and briefs
+        type: text
+      - name: quote
+        label: Pull quote (optional)
+        type: string
+      - name: quote_source
+        label: Quote source (optional)
+        type: string
+      - name: body
+        label: Full review (leave empty for a Brief)
+        type: rich-text
+
+  - name: home
+    label: Home page text
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: hero_eyebrow
+        label: Small line above the headline
+        type: string
+      - name: hero_title
+        label: Headline
+        type: string
+      - name: hero_text
+        label: Intro paragraph
+        type: text
+      - name: hero_image
+        label: Banner photo
+        type: image
+      - name: about_title
+        label: About heading
+        type: string
+      - name: about_text
+        label: About text
+        type: text
+      - name: portrait
+        label: Your portrait
+        type: image
+      - name: contact_email
+        label: Contact email (shown publicly; leave empty to hide)
+        type: string
+      - name: footer_tagline
+        label: Footer tagline
+        type: string
+
+  - name: genres
+    label: Genres
+    type: file
+    path: _data/genres.yml
+    list: true
+    fields:
+      - name: name
+        label: Genre name
+        type: string
+      - name: blurb
+        label: One line description
+        type: string
